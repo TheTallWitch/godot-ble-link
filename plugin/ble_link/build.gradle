@@ -1,0 +1,37 @@
+plugins {
+    id "com.android.library"
+    id "org.jetbrains.kotlin.android"
+}
+
+// The built library is copied into the addon, next to the GDScript that loads it.
+def addonBin = file("$rootDir/../addons/ble_link/bin")
+
+android {
+    namespace "io.blelink.godot"
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 24
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+dependencies {
+    // Provided by the Godot app at run time; any 4.7+ engine works.
+    compileOnly "org.godotengine:godot:4.7.0.stable"
+}
+
+tasks.register("copyToAddon", Copy) {
+    dependsOn "assembleRelease"
+    from(layout.buildDirectory.file("outputs/aar/ble_link-release.aar"))
+    rename { "ble_link.aar" }
+    into addonBin
+}

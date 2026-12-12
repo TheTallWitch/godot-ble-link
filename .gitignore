@@ -1,0 +1,18 @@
+.godot/
+/android/
+*.apk
+*.aab
+plugin/.gradle/
+plugin/build/
+plugin/ble_link/build/
+plugin/local.properties
+export.cfg
+export_credentials.cfg
+plugin/.kotlin/
+
+# The matching prebuilt AAR is intentionally included in this distribution.
+
+*.keystore
+*.jks
+.env
+.DS_Store
