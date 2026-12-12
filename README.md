@@ -1,3 +1,5 @@
+![Godot BLE Link — Bluetooth Multiplayer for Godot 4 on Android](thumbnail.jpg)
+
 # BLE Link
 
 **0.1.0 — RC1** · Godot 4.7 · Android · MIT
