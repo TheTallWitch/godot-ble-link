@@ -1,6 +1,6 @@
 # iOS Open Mode transport (experimental)
 
-The Objective-C++ adapter uses CoreBluetooth and a Godot GDExtension compiled against the 4.6 API (also intended for the project's 4.7 editor/runtime). It uses the same service/characteristic UUIDs, Open Mode v2 frames, and Godot event dictionaries as Android. No custom Godot engine build is required.
+The Objective-C++ adapter uses CoreBluetooth and a Godot GDExtension compiled against the 4.6 API (also intended for the project's 4.7 editor/runtime). It uses the same service/characteristic UUIDs, Open Mode v2 frames, and Godot event dictionaries as Android. No custom Godot engine build is required for physical iOS devices.
 
 ## Build the addon library on macOS
 
@@ -29,3 +29,20 @@ CoreBluetooth's peripheral API exposes indication queue admission, not a radio-d
 ## Simulator smoke test
 
 With matching iOS export templates and an installed iPhone simulator runtime, run `GODOT_BIN=/Applications/Godot.app/Contents/MacOS/Godot bash tests/run_ios_simulator_smoke.sh`. The script copies the demo into scratch, exports an unsigned Xcode project, builds/installs a separate test bundle and checks that the real native class loads, reports unsupported Bluetooth, emits the status signal and refuses to start. Set `IOS_SIMULATOR_UDID` if you want to select a specific available simulator. The original source and app bundle are not modified. The optional GitHub qualification workflow_dispatch job can run this on a hosted Mac; regular push builds do not download all export templates for this test.
+
+### Apple Silicon simulator templates
+
+If Xcode fails to link the simulator app because the stock Godot engine template is Intel-only despite advertising arm64, see [Godot issue #118161](https://github.com/godotengine/godot/issues/118161). This is an engine-template issue, not the BLE XCFramework. Build the matching Godot stable source tag (for the installed editor version) in a separate checkout:
+
+```sh
+scons platform=ios target=template_debug ios_simulator=yes arch=arm64 optimize=none debug_symbols=no -j3
+```
+
+Pass the resulting `bin/libgodot.ios.template_debug.arm64.simulator.a` to the smoke script without changing the installed export templates:
+
+```sh
+GODOT_IOS_SIMULATOR_LIB=/path/to/libgodot.ios.template_debug.arm64.simulator.a \
+GODOT_BIN=/Applications/Godot.app/Contents/MacOS/Godot bash tests/run_ios_simulator_smoke.sh
+```
+
+The smoke app writes a unique pass/fail file to its simulator sandbox because console capture and programmatic exit are not reliable on iOS. A passing result checks the real native class, status event and refusal to start Open and Secure Mode, but does not verify real Bluetooth connectivity.

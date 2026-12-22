@@ -79,7 +79,7 @@ jobs:
   ios-simulator-smoke:
     if: github.event_name == 'workflow_dispatch'
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Install matching Godot editor and iOS export template
@@ -93,5 +93,17 @@ jobs:
           templates="$HOME/Library/Application Support/Godot/export_templates/4.7.stable"
           mkdir -p "$templates"
           unzip -j "$RUNNER_TEMP/templates.tpz" templates/ios.zip -d "$templates"
+      - uses: actions/setup-python@v5
+        if: runner.arch == 'ARM64'
+        with:
+          python-version: '3.12'
+      - name: Build the missing Apple Silicon Godot simulator engine
+        if: runner.arch == 'ARM64'
+        run: |
+          python -m pip install scons==4.9.1
+          git clone --depth 1 --branch 4.7-stable https://github.com/godotengine/godot.git "$RUNNER_TEMP/godot-engine"
+          cd "$RUNNER_TEMP/godot-engine"
+          scons platform=ios target=template_debug ios_simulator=yes arch=arm64 optimize=none debug_symbols=no -j3
+          echo "GODOT_IOS_SIMULATOR_LIB=$RUNNER_TEMP/godot-engine/bin/libgodot.ios.template_debug.arm64.simulator.a" >> "$GITHUB_ENV"
       - name: Build, install and launch simulator smoke app
         run: bash tests/run_ios_simulator_smoke.sh
