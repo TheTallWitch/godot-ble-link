@@ -78,7 +78,7 @@ This plan gathers device evidence. It does not replace independent security revi
 ## iOS Open Mode qualification (pending physical devices)
 
 - Two iPhones/iPads: permission granted/denied, Bluetooth off/on, manual HOST/JOIN in both directions, AUTO, peer info after greeting.
-- Current Android AAR and iOS: Android HOST / iOS JOIN; 22-byte greeting, empty messages, simultaneous 200 KB transfers and RPC. Reciprocal Android discovery and mixed AUTO require the Android follow-up.
+- Current Android AAR and iOS: HOST/JOIN in both directions, mixed AUTO including missing or truncated local name, 22-byte greeting, empty messages, simultaneous 200 KB transfers and RPC.
 - Both directions: idle stop, background, radio loss, 20 stop/start cycles, queue saturation and no cross-session replay. Verify host-side disconnect timing and event queue admission.
 - iOS rejects Secure Mode without falling back; Android-to-Android Secure Mode is unchanged.
 - Record OS, devices and failures without addresses or secret material. Do not mark the candidate qualified until these are run.
