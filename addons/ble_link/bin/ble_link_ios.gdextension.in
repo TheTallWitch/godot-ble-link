@@ -4,4 +4,4 @@ compatibility_minimum = "4.6"
 reloadable = false
 
 [libraries]
-ios.arm64 = "libble_link_ios.a"
+ios = "BleLinkIOS.xcframework"

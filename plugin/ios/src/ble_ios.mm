@@ -1,4 +1,5 @@
 #import <CoreBluetooth/CoreBluetooth.h>
+#import <TargetConditionals.h>
 #import <UIKit/UIKit.h>
 #include "open_channel.h"
 #include <godot_cpp/classes/ref_counted.hpp>
@@ -127,6 +128,9 @@ static uint32_t nameToken(NSString *name) {
     if (![self emit:@{@"type":@"state", @"state":state} terminal:terminal] && !terminal) _failure = @"event_queue_full";
 }
 - (NSString *)status {
+#if TARGET_OS_SIMULATOR
+    return @"unsupported";
+#endif
     CBManagerAuthorization authorization = CBManager.authorization;
     if (authorization == CBManagerAuthorizationDenied || authorization == CBManagerAuthorizationRestricted) return @"permission_denied";
     if (authorization == CBManagerAuthorizationNotDetermined) return @"permission_needed";
@@ -139,6 +143,10 @@ static uint32_t nameToken(NSString *name) {
         options:@{CBPeripheralManagerOptionShowPowerAlertKey:@NO}];
 }
 - (void)prepare {
+#if TARGET_OS_SIMULATOR
+    [self emit:@{@"type":@"status", @"status":@"unsupported"} terminal:NO];
+    return;
+#endif
     _prepared = YES;
     if (!_central || !_server) [self newManagers];
     else [self evaluateStatus];

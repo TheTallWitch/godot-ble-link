@@ -45,8 +45,8 @@ class IOSExport extends EditorExportPlugin:
 	# otherwise reports an error on every Android/desktop startup.
 	func _export_begin(_features: PackedStringArray, _is_debug: bool, _path: String, _flags: int) -> void:
 		const descriptor := "res://addons/ble_link/bin/ble_link_ios.gdextension"
-		const archive := "res://addons/ble_link/bin/libble_link_ios.a"
-		if not FileAccess.file_exists(descriptor + ".in") or not FileAccess.file_exists(archive):
+		const archive := "res://addons/ble_link/bin/BleLinkIOS.xcframework"
+		if not FileAccess.file_exists(descriptor + ".in") or not FileAccess.file_exists(archive + "/Info.plist"):
 			push_error("BLE Link: iOS library missing. Run plugin/ios/build.sh before exporting.")
 			return
 		add_file(descriptor, FileAccess.get_file_as_bytes(descriptor + ".in"), false)

@@ -6,7 +6,7 @@
 
 Connect two phones over Bluetooth Low Energy without pairing, Wi-Fi, internet or a server. Send ordered whole messages, or use Godot RPCs through `BleMultiplayerPeer`. Desktop TCP emulation lets you develop with two instances on one computer.
 
-This candidate includes the Kotlin and Objective-C++ sources, the Android AAR, an experimental iOS device archive, the Godot addon, a demo and automated tests. The addon version is **0.1.0**; RC1 identifies this candidate package.
+This candidate includes the Kotlin and Objective-C++ sources, the Android AAR, an experimental iOS device/simulator XCFramework, the Godot addon, a demo and automated tests. The addon version is **0.1.0**; RC1 identifies this candidate package.
 
 ## Install in your game
 
@@ -21,7 +21,7 @@ Android 7.0 / API 24 or newer is required. At least one phone must support BLE a
 
 ## Export to iOS (experimental)
 
-Copy the complete addon including the iOS library and descriptor template; enable BLE Link. Install matching Godot iOS export templates, select the iOS preset, then set the bundle identifier and Apple development team. Export to Xcode to sign and test on physical devices. The plugin adds CoreBluetooth and the Bluetooth permission message automatically.
+Copy the complete addon including the iOS XCFramework and descriptor template; enable BLE Link. Install matching Godot iOS export templates, select the iOS preset, then set the bundle identifier and Apple development team. Export to Xcode to sign and test on physical devices. The plugin adds CoreBluetooth and the Bluetooth permission message automatically.
 
 Use Open Mode only. HOST/JOIN and AUTO are implemented; iOS advertisements cannot contain the same metadata as Android, and AUTO relies on a short best-effort local name. The full peer info is available after the connection. For detailed setup, cross-platform discovery and qualification limits, see [plugin/ios/README.md](plugin/ios/README.md).
 

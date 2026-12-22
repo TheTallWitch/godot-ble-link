@@ -73,6 +73,25 @@ jobs:
         with:
           name: ble-link-ios-device-library
           path: |
-            addons/ble_link/bin/libble_link_ios.a
+            addons/ble_link/bin/BleLinkIOS.xcframework
             addons/ble_link/bin/ble_link_ios.gdextension.in
           if-no-files-found: error
+  ios-simulator-smoke:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install matching Godot editor and iOS export template
+        run: |
+          curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_macos.universal.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          GODOT="$(find "$RUNNER_TEMP/godot" -path '*/Contents/MacOS/Godot' -type f -print -quit)"
+          test -x "$GODOT"
+          echo "GODOT_BIN=$GODOT" >> "$GITHUB_ENV"
+          curl --fail --location --retry 3 https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.tpz"
+          templates="$HOME/Library/Application Support/Godot/export_templates/4.7.stable"
+          mkdir -p "$templates"
+          unzip -j "$RUNNER_TEMP/templates.tpz" templates/ios.zip -d "$templates"
+      - name: Build, install and launch simulator smoke app
+        run: bash tests/run_ios_simulator_smoke.sh
